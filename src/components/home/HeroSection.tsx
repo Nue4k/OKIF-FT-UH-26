@@ -50,15 +50,15 @@ export default function HeroSection({ totalPrestasi = 0 }: HeroSectionProps) {
           />
 
           {/* Blue Tone Overlay for Photo */}
-          <div 
+          <div
             className="absolute inset-0 bg-gradient-to-b from-[#030628]/80 via-[#08186E]/65 to-[#0C32A8]/50 mix-blend-multiply"
           />
-          <div 
+          <div
             className="absolute inset-0 bg-[#0C35E9]/20 mix-blend-color"
           />
 
           {/* Top Navbar Vignette */}
-          <div 
+          <div
             className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#020418]/85 via-[#040828]/40 to-transparent pointer-events-none"
           />
 
@@ -102,7 +102,7 @@ export default function HeroSection({ totalPrestasi = 0 }: HeroSectionProps) {
           </div>
 
           {/* Wide Ambient Cyan Bottom Glow (so bottom corners have the soft cyan wash like in Figma) */}
-          <div 
+          <div
             className="absolute inset-x-0 bottom-0 h-72 bg-[radial-gradient(ellipse_120%_90%_at_50%_100%,rgba(93,244,239,0.3)_0%,rgba(12,53,233,0.15)_60%,transparent_100%)] mix-blend-screen pointer-events-none"
           />
         </div>
@@ -161,7 +161,7 @@ export default function HeroSection({ totalPrestasi = 0 }: HeroSectionProps) {
               fontFamily: 'var(--font-lato), Lato, sans-serif',
             }}
           >
-            70
+            71
           </span>
           <p
             className="text-white font-bold text-[9px] min-[370px]:text-[10.5px] sm:text-[13px] md:text-[16px] lg:text-[24px] xl:text-[36px] leading-[11px] min-[370px]:leading-[13px] sm:leading-[16px] md:leading-[20px] lg:leading-[30px] xl:leading-[43.5px] text-center mt-0.5 sm:mt-1"

@@ -23,13 +23,13 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
   return (
     <div className="w-full relative bg-[#050170] overflow-hidden">
       {/* Background radial effects */}
-      <div 
+      <div
         className="absolute top-[-5%] left-[-10%] w-[80%] h-[80%] pointer-events-none z-0 blur-[120px]"
         style={{
           background: 'radial-gradient(circle at 50% 50%, rgba(12, 53, 233, 0.4) 0%, rgba(5, 1, 112, 0) 70%)'
         }}
       />
-      <div 
+      <div
         className="absolute top-[20%] right-[-20%] w-[70%] h-[70%] pointer-events-none z-0 blur-[130px] opacity-70"
         style={{
           background: 'radial-gradient(ellipse 55% 55% at 50% 0%, rgba(93, 244, 239, 0.75) 0%, rgba(20, 134, 246, 0.5) 45%, transparent 100%)'
@@ -47,7 +47,7 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
           {/* Section Header Badge */}
           <div className="flex items-center justify-start w-full">
             <div className="bg-linear-to-b from-okif-primary to-okif-secondary text-white font-bold text-[11px] min-[360px]:text-xs sm:text-sm md:text-base lg:text-lg px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl inline-block shadow-md tracking-normal uppercase">
-              KEGIATAN HMIF FT-UH
+              KEGIATAN OKIF FT-UH
             </div>
           </div>
 
@@ -58,7 +58,7 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
           >
             {[...gridBerita, ...listBerita].map((item, idx) => (
               <div key={`mobile-news-${item.id || idx}`} className="w-[82vw] max-w-77.5 min-w-62.5 shrink-0 flex snap-center">
-                <BeritaGridCard 
+                <BeritaGridCard
                   author={item.author || 'Admin'}
                   date={item.date || 'Tidak ada tanggal'}
                   title={item.title}
@@ -79,7 +79,7 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
             <div className="flex flex-wrap justify-center gap-4 md:gap-4 lg:gap-8 w-full items-stretch">
               {gridBerita.map((item, idx) => (
                 <div key={`grid-news-${item.id || idx}`} className="w-full md:w-[calc(33.333%-1rem)] lg:w-[calc(33.333%-1.33rem)] max-w-100 flex">
-                  <BeritaGridCard 
+                  <BeritaGridCard
                     author={item.author || 'Admin'}
                     date={item.date || 'Tidak ada tanggal'}
                     title={item.title}
@@ -94,7 +94,7 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
             {/* Vertical List of 4 Horizontal Cards */}
             <div className="flex flex-col gap-5 md:gap-6 lg:gap-8 mt-1 sm:mt-2 w-full">
               {listBerita.map((item, idx) => (
-                <BeritaHorizontalCard 
+                <BeritaHorizontalCard
                   key={`list-news-${item.id || idx}`}
                   author={item.author || 'Admin'}
                   date={item.date || 'Tidak ada tanggal'}
@@ -113,13 +113,13 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
           {/* Section Header Badge */}
           <div className="flex items-center justify-start w-full">
             <div className="bg-linear-to-b from-okif-primary to-okif-secondary text-white font-bold text-[11px] min-[360px]:text-xs sm:text-sm md:text-base lg:text-lg px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl inline-block shadow-md tracking-normal uppercase">
-              HASIL FORMATIF HMIF FT-UH
+              HASIL FORMATIF OKIF FT-UH
             </div>
           </div>
 
           {/* Top Featured Card */}
           {featuredFormatif ? (
-            <FormatifFeaturedCard 
+            <FormatifFeaturedCard
               author="Admin"
               date={featuredFormatif.date || 'Tidak ada tanggal'}
               title={featuredFormatif.title}
@@ -135,7 +135,7 @@ export default function BeritaSection({ beritaList = [], formatifList = [] }: Be
           <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-4 lg:gap-8 w-full mt-1 sm:mt-2 items-stretch">
             {gridFormatif.map((item, idx) => (
               <div key={`grid-formatif-${item.id || idx}`} className="w-full md:w-[calc(33.333%-1rem)] lg:w-[calc(33.333%-1.33rem)] max-w-100 flex">
-                <FormatifGridCard 
+                <FormatifGridCard
                   author="Admin"
                   date={item.date || 'Tidak ada tanggal'}
                   title={item.title}
