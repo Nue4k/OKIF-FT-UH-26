@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { cache } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/ui/Navbar';
@@ -6,9 +6,13 @@ import BackButton from '@/components/ui/BackButton';
 import { beritaService } from '@/services/berita.service';
 import { Berita } from '../../../../types/models';
 
+const getBerita = cache(async (slug: string) => {
+  return beritaService.getBySlug(slug);
+});
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const data: Berita | null = await beritaService.getBySlug(slug);
+  const data: Berita | null = await getBerita(slug);
 
   if (!data) return { title: 'Not Found' };
 
@@ -24,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BeritaSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   
-  const data: Berita | null = await beritaService.getBySlug(slug);
+  const data: Berita | null = await getBerita(slug);
 
   if (!data) {
     notFound();

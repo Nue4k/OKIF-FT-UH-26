@@ -16,7 +16,7 @@ export default function FormatifCard({
   title, 
   description, 
   image,
-  href = '/baca'
+  href = '/berita#formatif'
 }: FormatifCardProps) {
   return (
     <Link 

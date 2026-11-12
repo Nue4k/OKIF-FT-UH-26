@@ -10,7 +10,7 @@ export const formatifService = {
   /**
    * Mengambil semua formatif.
    */
-  async getAll(isAdmin: boolean = false): Promise<Formatif[]> {
+  async getAll(isAdmin: boolean = false, limitCount?: number): Promise<Formatif[]> {
     let query: FirebaseFirestore.Query = collection;
     
     if (!isAdmin) {
@@ -25,6 +25,10 @@ export const formatifService = {
 
     // Sort in memory to avoid requiring a composite index in Firebase
     results.sort((a, b) => ((b.createdAt || 0) - (a.createdAt || 0)));
+
+    if (limitCount && limitCount > 0) {
+      return results.slice(0, limitCount);
+    }
 
     return results;
   },

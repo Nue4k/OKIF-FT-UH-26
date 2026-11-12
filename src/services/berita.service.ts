@@ -11,7 +11,7 @@ export const beritaService = {
    * Mengambil semua berita.
    * Jika isAdmin false, hanya ambil yang berstatus PUBLISHED.
    */
-  async getAll(isAdmin: boolean = false): Promise<Berita[]> {
+  async getAll(isAdmin: boolean = false, limitCount?: number): Promise<Berita[]> {
     let query: FirebaseFirestore.Query = collection;
     
     if (!isAdmin) {
@@ -26,6 +26,10 @@ export const beritaService = {
 
     // Sort in memory to avoid requiring a composite index in Firebase
     results.sort((a, b) => ((b.createdAt || 0) - (a.createdAt || 0)));
+
+    if (limitCount && limitCount > 0) {
+      return results.slice(0, limitCount);
+    }
 
     return results;
   },

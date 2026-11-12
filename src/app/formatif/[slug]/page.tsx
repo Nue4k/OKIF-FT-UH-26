@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { cache } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/ui/Navbar';
@@ -6,9 +6,13 @@ import BackButton from '@/components/ui/BackButton';
 import { formatifService } from '@/services/formatif.service';
 import { Formatif } from '../../../../types/models';
 
+const getFormatif = cache(async (slug: string) => {
+  return formatifService.getBySlug(slug);
+});
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const data: Formatif | null = await formatifService.getBySlug(slug);
+  const data: Formatif | null = await getFormatif(slug);
 
   if (!data) return { title: 'Not Found' };
 
@@ -24,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function FormatifSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   
-  const data: Formatif | null = await formatifService.getBySlug(slug);
+  const data: Formatif | null = await getFormatif(slug);
 
   if (!data) {
     notFound();
@@ -72,7 +76,7 @@ export default async function FormatifSlugPage({ params }: { params: Promise<{ s
       {/* Artikel */}
       <section className="w-full bg-white py-10 md:py-14 px-6 md:px-8">
         <div className="w-full max-w-220 mx-auto flex flex-col">
-          <BackButton fallback="/formatif" />
+          <BackButton fallback="/berita#formatif" />
 
           <p className="text-[#767676] text-xs md:text-sm font-normal mb-2">
             Diunggah {uploadDate}

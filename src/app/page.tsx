@@ -19,15 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [allBerita, allFormatif, allPrestasi] = await Promise.all([
-    beritaService.getAll(false), // Ambil semua berita published
-    formatifService.getAll(false), // Ambil semua formatif published
+  const [beritaList, formatifList, prestasiList] = await Promise.all([
+    beritaService.getAll(false, 3), // Ambil 3 berita published terbaru
+    formatifService.getAll(false, 3), // Ambil 3 formatif published terbaru
     prestasiService.getAll(false) // Ambil semua prestasi published
   ]);
-
-  const beritaList = allBerita.slice(0, 3);
-  const formatifList = allFormatif.slice(0, 3);
-  const prestasiList = allPrestasi;
 
   return (
     <main className="flex flex-col min-h-screen bg-okif-dark overflow-x-hidden relative">
@@ -35,7 +31,7 @@ export default async function Home() {
       {/* Main Content Wrapper */}
       <div className="relative z-10 w-full flex flex-col">
         <Navbar />
-        <HeroSection totalPrestasi={allPrestasi.length} />
+        <HeroSection totalPrestasi={prestasiList.length} />
         <PrestasiSection prestasiList={prestasiList} />
         <AboutSection />
         <OrganisasiSection />
