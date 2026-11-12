@@ -18,15 +18,16 @@ export const deleteImageFromCloudinary = async (imageUrl: string) => {
     // https://res.cloudinary.com/<cloud_name>/image/upload/v<version>/<folder>/<filename>.<ext>
     // public_id = <folder>/<filename>
     
-    const parts = imageUrl.split("/");
-    const uploadIndex = parts.findIndex(p => p === "upload");
+    const parts = imageUrl.split("/upload/");
+    if (parts.length < 2) return;
     
-    if (uploadIndex === -1) return;
-    
-    // Ambil semua bagian setelah versi (uploadIndex + 2)
-    const publicIdWithExt = parts.slice(uploadIndex + 2).join("/");
-    // Hapus ekstensinya (.jpg, .png, dll)
-    const publicId = publicIdWithExt.split(".")[0];
+    // Hapus parameter transformasi dan versi (v<digits>/) di awal path
+    const pathWithoutVersion = parts[1].replace(
+      /^(?:[a-zA-Z0-9_,]+:[a-zA-Z0-9_,]+|[a-zA-Z0-9_,]+\/)*(?:v\d+\/)/,
+      ""
+    );
+    // Hapus hanya ekstensi file paling akhir (.jpg, .webp, dll)
+    const publicId = pathWithoutVersion.replace(/\.[a-zA-Z0-9]+$/, "");
     
     if (publicId) {
       await cloudinary.uploader.destroy(publicId);

@@ -7,14 +7,14 @@ export function middleware(request: NextRequest) {
 
   // Proteksi rute admin
   if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
-    if (!session) {
+    if (!session?.value) {
       return NextResponse.redirect(new URL('/admin/login', request.url));
     }
   }
 
-  // Redirect admin ke dashboard
+  // Redirect admin ke dashboard jika cookie ada
   if (pathname === '/admin/login') {
-    if (session) {
+    if (session?.value) {
       return NextResponse.redirect(new URL('/admin/dashboard', request.url));
     }
   }

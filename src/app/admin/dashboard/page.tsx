@@ -2,10 +2,17 @@ import { FileText, FileStack, Award } from "lucide-react";
 import { beritaService } from "@/services/berita.service";
 import { formatifService } from "@/services/formatif.service";
 import { prestasiService } from "@/services/prestasi.service";
+import { verifySessionCookie } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const revalidate = 0; // Ensure dashboard always fetches fresh data on load
 
 export default async function AdminDashboard() {
+  const session = await verifySessionCookie();
+  if (!session) {
+    redirect("/admin/login");
+  }
+
   // Fetch data directly in the Server Component
   const [berita, formatif, prestasi] = await Promise.all([
     beritaService.getAll(true),

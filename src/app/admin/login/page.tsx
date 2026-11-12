@@ -32,14 +32,15 @@ export default function AdminLogin() {
       });
 
       if (!res.ok) {
-        throw new Error("Gagal membuat sesi aman di server.");
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Gagal membuat sesi aman di server.");
       }
 
       // 4. Redirect to Dashboard with a hard reload to ensure middleware catches the new cookie
       window.location.href = "/admin/dashboard";
     } catch (err: unknown) {
       console.error(err);
-      setError("Login gagal. Periksa kembali email dan password Anda.");
+      setError(err instanceof Error ? err.message : "Login gagal. Periksa kembali email dan password Anda.");
       setIsLoading(false);
     }
   };

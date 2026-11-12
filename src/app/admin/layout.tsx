@@ -45,6 +45,28 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     setIsMobileOpen(false);
   }, [pathname]);
 
+  // Validasi keaslian session secara kriptografis untuk rute admin
+  useEffect(() => {
+    if (pathname === "/admin/login") return;
+
+    let isMounted = true;
+    fetch("/api/auth/session")
+      .then((res) => {
+        if (!res.ok && isMounted) {
+          router.replace("/admin/login");
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          router.replace("/admin/login");
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [pathname, router]);
+
   // Jangan tampilkan sidebar di halaman login
   if (pathname === "/admin/login") {
     return <>{children}</>;
