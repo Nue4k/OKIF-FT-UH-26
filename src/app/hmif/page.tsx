@@ -30,7 +30,7 @@ interface KompartemenData {
 
 // Sample members list for HMIF Pengurus Inti (7 members)
 const hmifIntiMembers: MemberItem[] = [
-  { id: 'hmif-1', name: 'M. Yusuf Irawan A.', role: 'Ketua', imageUrl: '/members/bph/m-yusuf-irawan-aksa.jpg' },
+  { id: 'hmif-1', name: 'M. Yusuf Irawan A.', role: 'Ketua', imageUrl: '/members/bph/m-yusuf-irawan-aksa.png' },
   { id: 'hmif-2', name: 'Mutiara', role: 'Sekretaris', imageUrl: '/members/bph/mutiara.jpg' },
   { id: 'hmif-3', name: 'Imtyas Qanita R.', role: 'Bendahara', imageUrl: '/members/bph/imtyas-qanita-rahman.jpg' },
   { id: 'hmif-4', name: 'Muh. An’amullah A.', role: 'Koor. Internal', imageUrl: '/members/bph/muhammad-anamullah-abdusshabuur.jpg' },
@@ -91,13 +91,13 @@ const kompartemenList: KompartemenData[] = [
       { id: 'psdm-2', name: 'A. Raihan Fayad S.', role: 'Anggota', imageUrl: '/members/psdm/andi-raihan-fayad-subhan.jpg' },
       { id: 'psdm-3', name: 'Z. Ahmad Ghufran A.', role: 'Anggota', imageUrl: '/members/psdm/zaky-ahmad-ghufran-aziz.jpg' },
       { id: 'psdm-4', name: 'Muh. Ihlasul Amal', role: 'Anggota', imageUrl: '/members/psdm/muhammad-ihlasul-amal.jpg' },
-      { id: 'psdm-5', name: 'Winny Gracia T.', role: 'Anggota', imageUrl: '/silhouette.svg' },
+      { id: 'psdm-5', name: 'Winny Gracia T.', role: 'Anggota', imageUrl: '/members/psdm/winny-gracia-tandipada.png' },
       { id: 'psdm-6', name: 'Nabila Azzahra', role: 'Anggota', imageUrl: '/members/psdm/nabila-azzahra.jpg' },
       { id: 'psdm-7', name: 'Elok Humairo', role: 'Anggota', imageUrl: '/members/psdm/elok-humairo.jpg' },
       { id: 'psdm-8', name: 'Andi Farhan Adam', role: 'Anggota', imageUrl: '/silhouette.svg' },
-      { id: 'psdm-9', name: 'M. Aqil Muflih Khair', role: 'Anggota', imageUrl: '/silhouette.svg' },
-      { id: 'psdm-10', name: 'Nurul Azisa', role: 'Anggota', imageUrl: '/silhouette.svg' },
-      { id: 'psdm-11', name: 'Aditya Nofriyanto M.', role: 'Anggota', imageUrl: '/silhouette.svg' },
+      { id: 'psdm-9', name: 'M. Aqil Muflih Khair', role: 'Anggota', imageUrl: '/members/psdm/muhammad-aqil-muflih-khair.png' },
+      { id: 'psdm-10', name: 'Nurul Azisa', role: 'Anggota', imageUrl: '/members/psdm/nurul-azisa.png' },
+      { id: 'psdm-11', name: 'Aditya Nofriyanto M.', role: 'Anggota', imageUrl: '/members/psdm/aditya-nofriyanto-mangkasa.png' },
     ],
   },
   {
@@ -194,7 +194,7 @@ const kompartemenList: KompartemenData[] = [
       { id: 'med-2', name: 'Zilfany Nur A’athifah', role: 'Anggota', imageUrl: '/members/medinfo/zilfany-nur-aathifah.jpg' },
       { id: 'med-3', name: 'Hanzalahnur Solikhin', role: 'Anggota', imageUrl: '/members/medinfo/hanzalahnur-solikhin.jpg' },
       { id: 'med-4', name: 'Faiz Fathan Averill', role: 'Anggota', imageUrl: '/members/medinfo/faiz-fathan-averill.jpg' },
-      { id: 'med-5', name: 'Akhmad Zaki Hasrul', role: 'Anggota', imageUrl: '/members/medinfo/akhmad-zaki-hasrul.jpg' },
+      { id: 'med-5', name: 'Akhmad Zaki Hasrul', role: 'Anggota', imageUrl: '/members/medinfo/akhmad-zaki-hasrul.png' },
       { id: 'med-6', name: 'Muh. Imam Fadhil A.', role: 'Anggota', imageUrl: '/members/medinfo/muh-imam-fadhil-amsir.jpg' },
       { id: 'med-7', name: 'M. Nadhiftamma A.', role: 'Anggota', imageUrl: '/members/medinfo/muh-nadhiftamma-ayatilla.jpg' },
       { id: 'med-8', name: 'Afifah Shafira P. M.', role: 'Anggota', imageUrl: '/members/medinfo/afifah-shafira-putri-meima.jpg' },
