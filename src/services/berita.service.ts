@@ -4,7 +4,7 @@ import { generateSlug } from "@/lib/utils/slugify";
 import { deleteImageFromCloudinary } from "@/lib/cloudinary-server";
 
 const COLLECTION_NAME = "berita";
-const collection = adminDb.collection(COLLECTION_NAME);
+const getCollection = () => adminDb.collection(COLLECTION_NAME);
 
 export const beritaService = {
   /**
@@ -12,7 +12,7 @@ export const beritaService = {
    * Jika isAdmin false, hanya ambil yang berstatus PUBLISHED.
    */
   async getAll(isAdmin: boolean = false, limitCount?: number): Promise<Berita[]> {
-    let query: FirebaseFirestore.Query = collection;
+    let query: FirebaseFirestore.Query = getCollection();
     
     if (!isAdmin) {
       query = query.where("status", "==", "PUBLISHED");
@@ -38,7 +38,7 @@ export const beritaService = {
    * Mengambil berita berdasarkan slug (Untuk halaman detail publik)
    */
   async getBySlug(slug: string): Promise<Berita | null> {
-    const snapshot = await collection
+    const snapshot = await getCollection()
       .where("slug", "==", slug)
       .where("status", "==", "PUBLISHED")
       .limit(1)
@@ -54,7 +54,7 @@ export const beritaService = {
    * Mengambil berita berdasarkan ID (Untuk edit admin)
    */
   async getById(id: string): Promise<Berita | null> {
-    const doc = await collection.doc(id).get();
+    const doc = await getCollection().doc(id).get();
     if (!doc.exists) return null;
     return { id: doc.id, ...doc.data() } as Berita;
   },
@@ -72,7 +72,7 @@ export const beritaService = {
     let uniqueSlug = slug;
 
     while (slugExists) {
-      const snapshot = await collection.where("slug", "==", uniqueSlug).get();
+      const snapshot = await getCollection().where("slug", "==", uniqueSlug).get();
       if (snapshot.empty) {
         slugExists = false;
       } else {
@@ -89,7 +89,7 @@ export const beritaService = {
       updatedAt: now,
     };
 
-    const docRef = await collection.add(newData);
+    const docRef = await getCollection().add(newData);
     return { id: docRef.id, slug: uniqueSlug };
   },
 
@@ -97,13 +97,9 @@ export const beritaService = {
    * Memperbarui berita berdasarkan ID
    */
   async update(id: string, data: Partial<Berita>): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const oldData = doc.data() as Berita | undefined;
-    
-    // Jika gambar diupdate dan gambar lamanya ada, hapus gambar lama dari Cloudinary
-    if (data.image && oldData?.image && data.image !== oldData.image) {
-      await deleteImageFromCloudinary(oldData.image);
-    }
 
     const updateData: Record<string, unknown> = {
       ...data,
@@ -113,22 +109,28 @@ export const beritaService = {
     // Jika judul diupdate, kita MUNGKIN ingin update slug, tapi biasanya slug dibiarkan tetap
     // agar URL lama tidak mati. Kita asumsikan slug tidak diubah otomatis di sini.
 
-    await collection.doc(id).update(updateData);
+    await docRef.update(updateData);
+
+    // Hapus gambar lama dari Cloudinary hanya setelah update Firestore berhasil
+    if (data.image !== undefined && oldData?.image && data.image !== oldData.image) {
+      await deleteImageFromCloudinary(oldData.image);
+    }
   },
 
   /**
    * Menghapus berita berdasarkan ID
    */
   async delete(id: string): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const data = doc.data() as Berita | undefined;
-    
-    // Hapus gambar dari Cloudinary terlebih dahulu
+
+    // Hapus dari Firestore terlebih dahulu
+    await docRef.delete();
+
+    // Baru hapus gambar dari Cloudinary
     if (data?.image) {
       await deleteImageFromCloudinary(data.image);
     }
-
-    // Baru hapus dari Firestore
-    await collection.doc(id).delete();
   }
 };

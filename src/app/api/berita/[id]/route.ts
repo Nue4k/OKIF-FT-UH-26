@@ -16,7 +16,15 @@ export async function PUT(
 
   try {
     const body: Partial<Berita> = await request.json();
-    await beritaService.update(id, body);
+    const updateData: Partial<Berita> = {};
+    if (body.title !== undefined) updateData.title = body.title;
+    if (body.author !== undefined) updateData.author = body.author;
+    if (body.date !== undefined) updateData.date = body.date;
+    if (body.description !== undefined) updateData.description = body.description;
+    if (body.image !== undefined) updateData.image = body.image;
+    if (body.status !== undefined) updateData.status = body.status;
+
+    await beritaService.update(id, updateData);
     return successResponse(null, "Berita updated successfully");
   } catch (error) {
     console.error("Error updating berita:", error);

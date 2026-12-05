@@ -83,6 +83,9 @@ export default function BeritaPage() {
       const res = await fetch(`/api/berita/${id}`, { method: "DELETE" });
       if (res.ok) {
         setBerita((prev) => prev.filter((b) => b.id !== id));
+      } else {
+        const json = await res.json().catch(() => null);
+        alert(json?.message || "Gagal menghapus berita");
       }
     } catch (error) {
       alert("Gagal menghapus berita");
@@ -324,6 +327,11 @@ export default function BeritaPage() {
                     onCropSuccess={(blob, url) => {
                       setImageBlob(blob);
                       setImagePreviewUrl(url);
+                    }}
+                    onClear={() => {
+                      setImageBlob(null);
+                      setImagePreviewUrl("");
+                      setExistingImageUrl("");
                     }}
                   />
                   <p className="text-xs text-slate-500 mt-2">

@@ -40,7 +40,8 @@ export default async function FormatifSlugPage({ params }: { params: Promise<{ s
     month: 'long',
     year: 'numeric',
     hour: '2-digit',
-    minute: '2-digit'
+    minute: '2-digit',
+    timeZone: 'Asia/Makassar',
   }) + ' WITA' : '';
 
   return (

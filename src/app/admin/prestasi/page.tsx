@@ -78,6 +78,9 @@ export default function PrestasiPage() {
       const res = await fetch(`/api/prestasi/${id}`, { method: "DELETE" });
       if (res.ok) {
         setPrestasiList((prev) => prev.filter((b) => b.id !== id));
+      } else {
+        const json = await res.json().catch(() => null);
+        alert(json?.message || "Gagal menghapus prestasi");
       }
     } catch (_error) {
       alert("Gagal menghapus prestasi");
@@ -116,11 +119,8 @@ export default function PrestasiPage() {
         prestasi,
         deskripsi,
         status,
+        image: finalImageUrl,
       };
-
-      if (finalImageUrl) {
-        payload.image = finalImageUrl;
-      }
 
       const url = isEditing ? `/api/prestasi/${selectedId}` : "/api/prestasi";
       const method = isEditing ? "PUT" : "POST";
@@ -286,6 +286,11 @@ export default function PrestasiPage() {
                     onCropSuccess={(blob, url) => {
                       setImageBlob(blob);
                       setImagePreviewUrl(url);
+                    }}
+                    onClear={() => {
+                      setImageBlob(null);
+                      setImagePreviewUrl("");
+                      setExistingImageUrl("");
                     }}
                   />
                   <p className="text-xs text-slate-500 mt-2">

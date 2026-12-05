@@ -3,14 +3,14 @@ import { Prestasi } from "../../types/models";
 import { deleteImageFromCloudinary } from "@/lib/cloudinary-server";
 
 const COLLECTION_NAME = "prestasi";
-const collection = adminDb.collection(COLLECTION_NAME);
+const getCollection = () => adminDb.collection(COLLECTION_NAME);
 
 export const prestasiService = {
   /**
    * Mengambil semua prestasi.
    */
   async getAll(isAdmin: boolean = false): Promise<Prestasi[]> {
-    let query: FirebaseFirestore.Query = collection;
+    let query: FirebaseFirestore.Query = getCollection();
     
     if (!isAdmin) {
       query = query.where("status", "==", "PUBLISHED");
@@ -29,7 +29,7 @@ export const prestasiService = {
   },
 
   async getById(id: string): Promise<Prestasi | null> {
-    const doc = await collection.doc(id).get();
+    const doc = await getCollection().doc(id).get();
     if (!doc.exists) return null;
     
     const data = doc.data() as Prestasi;
@@ -49,36 +49,38 @@ export const prestasiService = {
       updatedAt: now,
     };
 
-    const docRef = await collection.add(newData);
+    const docRef = await getCollection().add(newData);
     return { id: docRef.id };
   },
 
   async update(id: string, data: Partial<Prestasi>): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const oldData = doc.data() as Prestasi | undefined;
-    
-    // Jika gambar diupdate dan gambar lamanya ada, hapus gambar lama dari Cloudinary
-    if (data.image && oldData?.image && data.image !== oldData.image) {
-      await deleteImageFromCloudinary(oldData.image);
-    }
 
     const updateData: Record<string, unknown> = {
       ...data,
       updatedAt: Date.now()
     };
-    await collection.doc(id).update(updateData);
+    await docRef.update(updateData);
+
+    // Hapus gambar lama dari Cloudinary hanya setelah update Firestore berhasil
+    if (data.image !== undefined && oldData?.image && data.image !== oldData.image) {
+      await deleteImageFromCloudinary(oldData.image);
+    }
   },
 
   async delete(id: string): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const data = doc.data() as Prestasi | undefined;
-    
-    // Hapus gambar dari Cloudinary terlebih dahulu
+
+    // Hapus dari Firestore terlebih dahulu
+    await docRef.delete();
+
+    // Baru hapus gambar dari Cloudinary
     if (data?.image) {
       await deleteImageFromCloudinary(data.image);
     }
-
-    // Baru hapus dari Firestore
-    await collection.doc(id).delete();
   }
 };

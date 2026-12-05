@@ -41,7 +41,14 @@ export async function PUT(
 
   try {
     const body: Partial<Prestasi> = await request.json();
-    await prestasiService.update(id, body);
+    const updateData: Partial<Prestasi> = {};
+    if (body.nama !== undefined) updateData.nama = body.nama;
+    if (body.prestasi !== undefined) updateData.prestasi = body.prestasi;
+    if (body.deskripsi !== undefined) updateData.deskripsi = body.deskripsi;
+    if (body.image !== undefined) updateData.image = body.image;
+    if (body.status !== undefined) updateData.status = body.status;
+
+    await prestasiService.update(id, updateData);
     return successResponse(null, "Prestasi updated successfully");
   } catch (error) {
     console.error("Error updating prestasi:", error);

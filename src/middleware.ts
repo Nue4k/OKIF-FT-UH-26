@@ -12,13 +12,6 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Redirect admin ke dashboard jika cookie ada
-  if (pathname === '/admin/login') {
-    if (session?.value) {
-      return NextResponse.redirect(new URL('/admin/dashboard', request.url));
-    }
-  }
-
   // Jika mengakses root /admin tapi sudah login, arahkan ke dashboard
   if (pathname === '/admin') {
     return NextResponse.redirect(new URL('/admin/dashboard', request.url));

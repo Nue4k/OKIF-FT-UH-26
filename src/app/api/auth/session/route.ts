@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSessionCookie, verifySessionCookie } from "@/lib/auth";
+import { createSessionCookie, deleteSessionCookie, isAllowedAdmin, verifySessionCookie } from "@/lib/auth";
 import { adminAuth } from "@/lib/firebase-admin";
 
 export async function GET() {
   try {
     const session = await verifySessionCookie();
     if (!session) {
+      await deleteSessionCookie();
       return NextResponse.json({ authenticated: false }, { status: 401 });
     }
     return NextResponse.json({
@@ -32,25 +33,13 @@ export async function POST(request: NextRequest) {
     
     const decodedToken = await adminAuth.verifyIdToken(idToken);
 
-    // Validasi otorisasi admin:
-    // Jika ADMIN_EMAILS didefinisikan di .env, hanya email yang terdaftar (atau ber-claim admin) yang diizinkan.
-    const adminEmailsEnv = process.env.ADMIN_EMAILS;
-    if (adminEmailsEnv) {
-      const allowedEmails = adminEmailsEnv
-        .split(",")
-        .map((email) => email.trim().toLowerCase())
-        .filter(Boolean);
-
-      const userEmail = decodedToken.email?.toLowerCase();
-      const isAdminClaim = decodedToken.admin === true;
-
-      if (!isAdminClaim && (!userEmail || !allowedEmails.includes(userEmail))) {
-        console.warn(`Unauthorized admin login attempt: ${userEmail || decodedToken.uid}`);
-        return NextResponse.json(
-          { error: "Akun ini tidak memiliki izin akses sebagai administrator." },
-          { status: 403 }
-        );
-      }
+    // Validasi otorisasi admin
+    if (!isAllowedAdmin(decodedToken)) {
+      console.warn(`Unauthorized admin login attempt: ${decodedToken.email || decodedToken.uid}`);
+      return NextResponse.json(
+        { error: "Akun ini tidak memiliki izin akses sebagai administrator." },
+        { status: 403 }
+      );
     }
 
     const success = await createSessionCookie(idToken);

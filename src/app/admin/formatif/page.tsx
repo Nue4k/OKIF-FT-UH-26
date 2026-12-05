@@ -80,6 +80,9 @@ export default function FormatifPage() {
       const res = await fetch(`/api/formatif/${id}`, { method: "DELETE" });
       if (res.ok) {
         setFormatifList((prev) => prev.filter((b) => b.id !== id));
+      } else {
+        const json = await res.json().catch(() => null);
+        alert(json?.message || "Gagal menghapus formatif");
       }
     } catch (error) {
       alert("Gagal menghapus formatif");
@@ -314,6 +317,11 @@ export default function FormatifPage() {
                     onCropSuccess={(blob, url) => {
                       setImageBlob(blob);
                       setImagePreviewUrl(url);
+                    }}
+                    onClear={() => {
+                      setImageBlob(null);
+                      setImagePreviewUrl("");
+                      setExistingImageUrl("");
                     }}
                   />
                 </div>

@@ -16,7 +16,16 @@ export async function PUT(
 
   try {
     const body: Partial<Formatif> = await request.json();
-    await formatifService.update(id, body);
+    const updateData: Partial<Formatif> = {};
+    if (body.title !== undefined) updateData.title = body.title;
+    if (body.speaker !== undefined) updateData.speaker = body.speaker;
+    if (body.date !== undefined) updateData.date = body.date;
+    if (body.description !== undefined) updateData.description = body.description;
+    if (body.image !== undefined) updateData.image = body.image;
+    if (body.contentImage !== undefined) updateData.contentImage = body.contentImage;
+    if (body.status !== undefined) updateData.status = body.status;
+
+    await formatifService.update(id, updateData);
     return successResponse(null, "Formatif updated successfully");
   } catch (error) {
     console.error("Error updating formatif:", error);

@@ -2,6 +2,33 @@ import { adminAuth } from "./firebase-admin";
 import { cookies } from "next/headers";
 
 /**
+ * Checks whether the decoded Firebase token belongs to an authorized admin.
+ */
+export function isAllowedAdmin(decodedToken: {
+  email?: string;
+  admin?: unknown;
+  uid?: string;
+}): boolean {
+  const adminEmailsEnv = process.env.ADMIN_EMAILS;
+  if (!adminEmailsEnv) {
+    if (process.env.NODE_ENV === "production") {
+      console.warn("ADMIN_EMAILS is not set; allowing any Firebase Auth user.");
+    }
+    return true;
+  }
+
+  const allowedEmails = adminEmailsEnv
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (allowedEmails.length === 0) return true;
+
+  const userEmail = decodedToken.email?.toLowerCase();
+  return decodedToken.admin === true || (!!userEmail && allowedEmails.includes(userEmail));
+}
+
+/**
  * Verifies the Firebase session cookie.
  * @returns The decoded ID token if valid, otherwise null.
  */
@@ -15,7 +42,10 @@ export async function verifySessionCookie() {
 
   try {
     const decodedClaims = await adminAuth.verifySessionCookie(sessionCookie, true);
-    
+    if (!isAllowedAdmin(decodedClaims)) {
+      return null;
+    }
+
     return decodedClaims;
   } catch (error) {
     console.error("Error verifying session cookie:", error);

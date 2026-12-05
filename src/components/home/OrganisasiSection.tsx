@@ -39,26 +39,30 @@ export default function OrganisasiSection() {
       <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-12">
 
         {/* Left Card: DMMIF FT-UH */}
-        <div className="relative w-full max-w-148.25 h-115 sm:h-125 md:h-135 lg:h-157.75 rounded-[20px] overflow-hidden border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.75),0_0_50px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.95),0_0_70px_rgba(255,255,255,0.45)] transition-all duration-300 flex flex-col justify-end p-5 sm:p-6 md:p-6 lg:p-6.5 group">
-          {/* Background Image */}
-          <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="relative w-full max-w-148.25 h-auto lg:h-157.75 rounded-[20px] overflow-hidden border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.75),0_0_50px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.95),0_0_70px_rgba(255,255,255,0.45)] transition-all duration-300 flex flex-col group"
+          style={{ background: 'linear-gradient(to bottom, #080A8F 55%, #000000 100%)' }}
+        >
+          {/* Top Photo Container */}
+          <div className="relative w-full aspect-video shrink-0 overflow-hidden">
             <Image
-              src="/dmif-hmif-card.jpg"
+              src="/dmmif-card.jpg"
               alt="Foto Bersama DMMIF FT-UH"
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
-            {/* Dark Gradient Overlay */}
+            {/* Seamless Gradient Fade to Card Background */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(to bottom, rgba(8, 10, 143, 0) 16%, rgba(12, 53, 233, 0.35) 36%, #080A8F 73%, #000000 100%)',
+                background:
+                  'linear-gradient(to bottom, rgba(8, 10, 143, 0) 55%, rgba(12, 53, 233, 0.25) 78%, #080A8F 100%)',
               }}
             />
           </div>
 
           {/* Card Content */}
-          <div className="relative z-10 flex flex-col items-start w-full">
+          <div className="relative z-10 flex flex-col items-start justify-end flex-1 w-full px-5 pb-5 sm:px-6 sm:pb-6 lg:px-6.5 lg:pb-6.5 -mt-4 sm:-mt-6 lg:-mt-6">
             <h4
               className="text-xl sm:text-2xl md:text-3xl lg:text-[39px] font-black text-white mb-2 sm:mb-3 leading-tight tracking-normal"
               style={{ fontFamily: 'var(--font-lato), Lato, sans-serif' }}
@@ -88,26 +92,30 @@ export default function OrganisasiSection() {
         </div>
 
         {/* Right Card: HMIF FT-UH (100% Identik dengan Kartu Kiri) */}
-        <div className="relative w-full max-w-148.25 h-115 sm:h-125 md:h-135 lg:h-157.75 rounded-[20px] overflow-hidden border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.75),0_0_50px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.95),0_0_70px_rgba(255,255,255,0.45)] transition-all duration-300 flex flex-col justify-end p-5 sm:p-6 md:p-6 lg:p-6.5 group">
-          {/* Background Image */}
-          <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="relative w-full max-w-148.25 h-auto lg:h-157.75 rounded-[20px] overflow-hidden border-2 border-white shadow-[0_0_25px_rgba(255,255,255,0.75),0_0_50px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.95),0_0_70px_rgba(255,255,255,0.45)] transition-all duration-300 flex flex-col group"
+          style={{ background: 'linear-gradient(to bottom, #080A8F 55%, #000000 100%)' }}
+        >
+          {/* Top Photo Container */}
+          <div className="relative w-full aspect-video shrink-0 overflow-hidden">
             <Image
               src="/dmif-hmif-card.jpg"
               alt="Foto Bersama HMIF FT-UH"
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
-            {/* Dark Gradient Overlay */}
+            {/* Seamless Gradient Fade to Card Background */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(to bottom, rgba(8, 10, 143, 0) 16%, rgba(12, 53, 233, 0.35) 36%, #080A8F 73%, #000000 100%)',
+                background:
+                  'linear-gradient(to bottom, rgba(8, 10, 143, 0) 55%, rgba(12, 53, 233, 0.25) 78%, #080A8F 100%)',
               }}
             />
           </div>
 
           {/* Card Content */}
-          <div className="relative z-10 flex flex-col items-start w-full">
+          <div className="relative z-10 flex flex-col items-start justify-end flex-1 w-full px-5 pb-5 sm:px-6 sm:pb-6 lg:px-6.5 lg:pb-6.5 -mt-4 sm:-mt-6 lg:-mt-6">
             <h4
               className="text-xl sm:text-2xl md:text-3xl lg:text-[39px] font-black text-white mb-2 sm:mb-3 leading-tight tracking-normal"
               style={{ fontFamily: 'var(--font-lato), Lato, sans-serif' }}

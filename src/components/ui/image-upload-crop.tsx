@@ -8,6 +8,7 @@ import { Upload, X } from "lucide-react";
 interface ImageUploadCropProps {
   aspectRatio?: number; // Contoh: 16/9, 1/1
   onCropSuccess: (blob: Blob, previewUrl: string) => void;
+  onClear?: () => void;
   label?: string;
   defaultImage?: string;
 }
@@ -15,6 +16,7 @@ interface ImageUploadCropProps {
 export default function ImageUploadCrop({
   aspectRatio = 16 / 9,
   onCropSuccess,
+  onClear,
   label = "Pilih Gambar",
   defaultImage,
 }: ImageUploadCropProps) {
@@ -70,7 +72,10 @@ export default function ImageUploadCrop({
           <img src={finalPreview} alt="Preview" className="w-full h-full object-cover" />
           <button
             type="button"
-            onClick={() => setFinalPreview(null)}
+            onClick={() => {
+              setFinalPreview(null);
+              onClear?.();
+            }}
             className="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-lg hover:bg-red-600 transition"
           >
             <X className="w-4 h-4" />

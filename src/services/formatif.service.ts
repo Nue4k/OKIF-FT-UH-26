@@ -4,14 +4,14 @@ import { generateSlug } from "@/lib/utils/slugify";
 import { deleteImageFromCloudinary } from "@/lib/cloudinary-server";
 
 const COLLECTION_NAME = "formatif";
-const collection = adminDb.collection(COLLECTION_NAME);
+const getCollection = () => adminDb.collection(COLLECTION_NAME);
 
 export const formatifService = {
   /**
    * Mengambil semua formatif.
    */
   async getAll(isAdmin: boolean = false, limitCount?: number): Promise<Formatif[]> {
-    let query: FirebaseFirestore.Query = collection;
+    let query: FirebaseFirestore.Query = getCollection();
     
     if (!isAdmin) {
       query = query.where("status", "==", "PUBLISHED");
@@ -34,7 +34,7 @@ export const formatifService = {
   },
 
   async getBySlug(slug: string): Promise<Formatif | null> {
-    const snapshot = await collection
+    const snapshot = await getCollection()
       .where("slug", "==", slug)
       .where("status", "==", "PUBLISHED")
       .limit(1)
@@ -47,7 +47,7 @@ export const formatifService = {
   },
 
   async getById(id: string): Promise<Formatif | null> {
-    const doc = await collection.doc(id).get();
+    const doc = await getCollection().doc(id).get();
     if (!doc.exists) return null;
     return { id: doc.id, ...doc.data() } as Formatif;
   },
@@ -61,7 +61,7 @@ export const formatifService = {
     let uniqueSlug = slug;
 
     while (slugExists) {
-      const snapshot = await collection.where("slug", "==", uniqueSlug).get();
+      const snapshot = await getCollection().where("slug", "==", uniqueSlug).get();
       if (snapshot.empty) {
         slugExists = false;
       } else {
@@ -78,43 +78,45 @@ export const formatifService = {
       updatedAt: now,
     };
 
-    const docRef = await collection.add(newData);
+    const docRef = await getCollection().add(newData);
     return { id: docRef.id, slug: uniqueSlug };
   },
 
   async update(id: string, data: Partial<Formatif>): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const oldData = doc.data() as Formatif | undefined;
-    
-    // Jika gambar diupdate dan gambar lamanya ada, hapus gambar lama dari Cloudinary
-    if (data.image && oldData?.image && data.image !== oldData.image) {
-      await deleteImageFromCloudinary(oldData.image);
-    }
-
-    if (data.contentImage && oldData?.contentImage && data.contentImage !== oldData.contentImage) {
-      await deleteImageFromCloudinary(oldData.contentImage);
-    }
 
     const updateData: Record<string, unknown> = {
       ...data,
       updatedAt: Date.now()
     };
-    await collection.doc(id).update(updateData);
+    await docRef.update(updateData);
+
+    // Hapus gambar lama dari Cloudinary hanya setelah update Firestore berhasil
+    if (data.image !== undefined && oldData?.image && data.image !== oldData.image) {
+      await deleteImageFromCloudinary(oldData.image);
+    }
+
+    if (data.contentImage !== undefined && oldData?.contentImage && data.contentImage !== oldData.contentImage) {
+      await deleteImageFromCloudinary(oldData.contentImage);
+    }
   },
 
   async delete(id: string): Promise<void> {
-    const doc = await collection.doc(id).get();
+    const docRef = getCollection().doc(id);
+    const doc = await docRef.get();
     const data = doc.data() as Formatif | undefined;
-    
-    // Hapus gambar dari Cloudinary terlebih dahulu
+
+    // Hapus dari Firestore terlebih dahulu
+    await docRef.delete();
+
+    // Baru hapus gambar dari Cloudinary
     if (data?.image) {
       await deleteImageFromCloudinary(data.image);
     }
     if (data?.contentImage) {
       await deleteImageFromCloudinary(data.contentImage);
     }
-
-    // Baru hapus dari Firestore
-    await collection.doc(id).delete();
   }
 };
